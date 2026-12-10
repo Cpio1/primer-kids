@@ -1,0 +1,335 @@
+@import "tailwindcss";
+
+/* Компактный десктоп по высоте (1280×720, 1366×768): уменьшаем отступы и размеры */
+@custom-variant short (@media (min-width: 1024px) and (max-height: 820px));
+
+/* ───────────── Дизайн-токены «Бала әлемі» ───────────── */
+@theme {
+  --color-grape: #3a2a8f;
+  --color-grape-700: #4a37a8;
+  --color-grape-900: #241868;
+  --color-grape-100: #e7e2fb;
+  --color-grape-50: #f4f1fe;
+
+  --color-leaf: #5cbf3a;
+  --color-leaf-700: #3b8a1f;
+  --color-leaf-100: #dcf3cf;
+  --color-leaf-50: #f0faea;
+
+  --color-sky: #1aa3e8;
+  --color-sky-700: #0b6fa3;
+  --color-sky-100: #cfeefd;
+  --color-sky-50: #ebf8ff;
+
+  --color-sun: #ffd23f;
+  --color-sun-700: #8a6a00;
+  --color-sun-100: #fff2b8;
+  --color-sun-50: #fffbe2;
+
+  --color-coral: #ff5d55;
+  --color-coral-700: #c22f28;
+  --color-coral-100: #ffd9d6;
+  --color-coral-50: #fff0ef;
+
+  --color-pink: #ff7bac;
+  --color-pink-100: #ffe0ec;
+  --color-orange: #ff9b26;
+  --color-orange-100: #ffe7cc;
+  --color-mint: #22c3a6;
+  --color-mint-100: #cdf4ec;
+
+  --color-milk: #fffcf6;
+  --color-cream: #fbf4e6;
+  --color-ink: #26233d;
+  --color-ink-soft: #5c5876;
+
+  --color-whatsapp: #25d366;
+  --color-whatsapp-700: #128c4a;
+
+  --font-display: var(--font-nunito), ui-rounded, system-ui, sans-serif;
+  --font-sans: var(--font-manrope), system-ui, -apple-system, "Segoe UI", sans-serif;
+
+  --shadow-soft: 0 10px 30px -12px rgb(58 42 143 / 0.2);
+  --shadow-lift: 0 22px 50px -18px rgb(58 42 143 / 0.34);
+
+  --animate-float: float 6s ease-in-out infinite;
+  --animate-float-slow: float 9s ease-in-out infinite;
+  --animate-twinkle: twinkle 3.6s ease-in-out infinite;
+  --animate-spin-slower: spin 40s linear infinite;
+  --animate-bob: bob 4.8s ease-in-out infinite;
+  --animate-wiggle: wiggle 5.5s ease-in-out infinite;
+  --animate-drift: drift 11s ease-in-out infinite;
+  --animate-cloud: cloud 38s linear infinite;
+  --animate-morph: morph 14s ease-in-out infinite;
+  --animate-sway: sway 4.5s ease-in-out infinite;
+  --animate-pop: pop 3.2s ease-in-out infinite;
+  --animate-wa-pulse: wa-pulse 3.6s ease-out infinite;
+  --animate-nudge: nudge 2.2s ease-in-out infinite;
+
+  @keyframes wa-pulse {
+    0% { transform: scale(1); opacity: 0.45; }
+    45%, 100% { transform: scale(1.35); opacity: 0; }
+  }
+  @keyframes nudge {
+    0%, 60%, 100% { transform: translateX(0); }
+    30% { transform: translateX(4px); }
+  }
+  @keyframes sway {
+    0%, 100% { transform: rotate(calc(var(--r, 0deg) - 10deg)); }
+    50% { transform: rotate(calc(var(--r, 0deg) + 10deg)); }
+  }
+  @keyframes pop {
+    0%, 100% { transform: scale(1) rotate(var(--r, 0deg)); }
+    50% { transform: scale(1.12) rotate(calc(var(--r, 0deg) + 8deg)); }
+  }
+  @keyframes float {
+    0%, 100% { transform: translateY(0) rotate(var(--r, 0deg)); }
+    50% { transform: translateY(-10px) rotate(var(--r, 0deg)); }
+  }
+  @keyframes bob {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-4px); }
+  }
+  @keyframes wiggle {
+    0%, 100% { transform: rotate(calc(var(--r, 0deg) - 7deg)); }
+    50% { transform: rotate(calc(var(--r, 0deg) + 7deg)); }
+  }
+  @keyframes drift {
+    0%, 100% { transform: translate(0, 0) rotate(var(--r, 0deg)); }
+    33% { transform: translate(10px, -8px) rotate(calc(var(--r, 0deg) + 5deg)); }
+    66% { transform: translate(-8px, 6px) rotate(calc(var(--r, 0deg) - 4deg)); }
+  }
+  /* облако медленно «плывёт» туда-обратно */
+  @keyframes cloud {
+    0%, 100% { transform: translateX(0); }
+    50% { transform: translateX(60px); }
+  }
+  @keyframes morph {
+    0%, 100% { border-radius: 58% 42% 55% 45% / 45% 55% 45% 55%; }
+    50% { border-radius: 42% 58% 40% 60% / 58% 40% 60% 42%; }
+  }
+  @keyframes twinkle {
+    0%, 100% { opacity: 1; transform: scale(1) rotate(0deg); }
+    50% { opacity: 0.55; transform: scale(0.8) rotate(18deg); }
+  }
+}
+
+/* ───────────── База ───────────── */
+:root {
+  /* Сайт всегда светлый — независимо от системной темы */
+  color-scheme: only light;
+  --font-nunito: "Nunito Variable";
+  --font-manrope: "Manrope Variable";
+  --header-h: 64px;
+  --gutter: 16px;
+  --safe-bottom: env(safe-area-inset-bottom, 0px);
+}
+@media (min-width: 640px) {
+  :root { --gutter: 28px; }
+}
+@media (min-width: 1024px) {
+  :root { --header-h: 68px; --gutter: 36px; }
+}
+
+html {
+  scroll-behavior: smooth;
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+  background: var(--color-milk);
+}
+
+body {
+  background: var(--color-milk);
+  color: var(--color-ink);
+  font-family: var(--font-sans);
+  font-size: 16px;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  overflow-x: hidden;
+  -webkit-tap-highlight-color: transparent;
+}
+@supports (overflow: clip) {
+  body { overflow-x: clip; }
+}
+
+/* Тёмная тема отключена полностью: принудительно светлые цвета */
+@media (prefers-color-scheme: dark) {
+  html, body { background: var(--color-milk); color: var(--color-ink); }
+}
+
+h1, h2, h3, h4 {
+  font-family: var(--font-display);
+  color: var(--color-grape);
+  line-height: 1.12;
+  letter-spacing: -0.015em;
+  text-wrap: balance;
+}
+p { text-wrap: pretty; }
+
+/* Раздел открывается полностью ниже фиксированной шапки */
+section[id] { scroll-margin-top: var(--header-h); }
+
+::selection { background: var(--color-sun-100); color: var(--color-grape); }
+
+:focus-visible {
+  outline: 3px solid var(--color-sky);
+  outline-offset: 3px;
+  border-radius: 10px;
+}
+
+/* Защита от «мигания» казахского текста, если сохранён русский язык */
+html.i18n-pending main,
+html.i18n-pending header,
+html.i18n-pending footer { opacity: 0; }
+
+/* ───────────── Компоненты ───────────── */
+@layer components {
+  .container-site {
+    width: 100%;
+    max-width: 1240px;
+    margin-inline: auto;
+    padding-inline: var(--gutter);
+  }
+
+  /* Раздел-«экран»: на десктопе занимает высоту окна под шапкой, контент по центру.
+     Если контента больше — раздел просто становится выше (естественная прокрутка). */
+  .screen {
+    position: relative;
+    padding-block: 56px 72px;
+  }
+  @media (min-width: 1024px) {
+    .screen {
+      min-height: calc(100svh - var(--header-h));
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      padding-block: 36px 56px;
+    }
+  }
+  @media (min-width: 1024px) and (max-height: 820px) {
+    .screen { padding-block: 22px 44px; }
+  }
+
+  .section-clip { position: relative; overflow-x: hidden; }
+  @supports (overflow: clip) {
+    .section-clip { overflow-x: clip; }
+  }
+
+  .h-section {
+    font-size: clamp(1.75rem, 1.25rem + 2vw, 2.6rem);
+    font-weight: 900;
+  }
+  .text-lead {
+    font-size: clamp(0.98rem, 0.94rem + 0.25vw, 1.1rem);
+    line-height: 1.6;
+    color: var(--color-ink-soft);
+  }
+  @media (min-width: 1024px) {
+    .h-section { font-size: clamp(1.9rem, 0.9rem + 1.45vw, 2.45rem); }
+    .text-lead { font-size: 1rem; }
+  }
+  @media (min-width: 1024px) and (max-height: 820px) {
+    .h-section { font-size: 1.9rem; }
+    .text-lead { font-size: 0.95rem; line-height: 1.5; }
+  }
+
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.6rem;
+    min-height: 52px;
+    padding: 0.85rem 1.5rem;
+    border-radius: 999px;
+    font-family: var(--font-display);
+    font-weight: 800;
+    font-size: 1rem;
+    line-height: 1.2;
+    text-align: center;
+    transition: transform 0.2s ease, box-shadow 0.2s ease, background-color 0.2s ease, color 0.2s ease;
+    -webkit-user-select: none;
+    user-select: none;
+    cursor: pointer;
+  }
+  @media (min-width: 1024px) {
+    .btn { min-height: 48px; padding: 0.75rem 1.35rem; font-size: 0.97rem; }
+  }
+  .btn:active { transform: translateY(2px) scale(0.98); }
+  .btn-primary {
+    background: var(--color-grape);
+    color: #fff;
+    box-shadow: 0 5px 0 var(--color-grape-900), 0 14px 24px -12px rgb(58 42 143 / 0.6);
+  }
+  .btn-primary:hover { background: var(--color-grape-700); transform: translateY(-2px); }
+  .btn-sun {
+    background: var(--color-sun);
+    color: var(--color-grape);
+    box-shadow: 0 5px 0 #d9a400, 0 14px 24px -12px rgb(217 164 0 / 0.7);
+  }
+  .btn-sun:hover { transform: translateY(-2px); background: #ffdb5c; }
+  .btn-ghost {
+    background: #fff;
+    color: var(--color-grape);
+    box-shadow: inset 0 0 0 2px var(--color-grape-100);
+  }
+  .btn-ghost:hover { box-shadow: inset 0 0 0 2px var(--color-grape); transform: translateY(-2px); }
+  .btn-wa {
+    background: var(--color-whatsapp-700);
+    color: #fff;
+    box-shadow: 0 5px 0 #0b5c30, 0 14px 24px -12px rgb(18 140 74 / 0.7);
+  }
+  .btn-wa:hover { background: #0f7a40; transform: translateY(-2px); }
+
+  .eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.35rem 0.9rem 0.35rem 0.4rem;
+    border-radius: 999px;
+    font-family: var(--font-display);
+    font-weight: 800;
+    font-size: 0.875rem;
+    letter-spacing: 0.02em;
+  }
+
+  /* Нестандартные формы для фото и плашек */
+  .shape-arch { border-radius: 999px 999px 28px 28px; }
+  .shape-blob { border-radius: 58% 42% 55% 45% / 45% 55% 45% 55%; }
+  .shape-blob-2 { border-radius: 40% 60% 46% 54% / 60% 38% 62% 40%; }
+  .shape-leaf { border-radius: 72px 16px 72px 16px; }
+  .shape-pebble { border-radius: 34px 68px 42px 80px / 56px 34px 64px 40px; }
+
+  .dots-bg {
+    background-image: radial-gradient(rgb(58 42 143 / 0.09) 1.2px, transparent 1.3px);
+    background-size: 18px 18px;
+  }
+
+  /* Горизонтальная лента карточек со свайпом (телефон) */
+  .swipe-row {
+    display: flex;
+    gap: 14px;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    scroll-padding-inline: var(--gutter);
+    padding-inline: var(--gutter);
+    margin-inline: calc(var(--gutter) * -1);
+    padding-block: 10px 18px;
+    scrollbar-width: none;
+    overscroll-behavior-x: contain;
+  }
+  .swipe-row::-webkit-scrollbar { display: none; }
+  .swipe-row > * { scroll-snap-align: start; flex-shrink: 0; }
+
+  .no-scrollbar { scrollbar-width: none; }
+  .no-scrollbar::-webkit-scrollbar { display: none; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+  }
+}
